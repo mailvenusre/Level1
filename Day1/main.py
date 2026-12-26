@@ -7,8 +7,12 @@ key = os.getenv("ANTHROPIC_API_KEY")
 
 client = anthropic.Anthropic(api_key = key)
 
-msg =client.message.create(
-    model= 
-)
+msg =client.message.create (
+    model= "claude-haiku-0-5"
+    max_tokens=100,
+    messages =[{"role":"user", "content":"Say hello in one line"}],
+ )
+print(msg.content(10).text)
+   
 
 
